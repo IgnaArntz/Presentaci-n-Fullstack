@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación ms-ecommerce</title>
+    <style>
+        :root {
+            --bg-main: #0d1117;
+            --bg-card: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent-neon: #7ee787;
+            --accent-blue: #58a6ff;
+            --accent-orange: #f0883e;
+            --accent-red: #ff7b72;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        body { 
+            background-color: #06090e; 
+            color: var(--text-primary); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 15px;
+        }
+        
+        input[type="radio"] { display: none; }
+
+        /* Contenedor Adaptable a cualquier pantalla */
+        .presentation-container {
+            width: 100%;
+            max-width: 1100px;
+            height: 85vh;
+            min-height: 540px;
+            max-height: 650px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .slides-wrapper { width: 100%; height: 100%; position: relative; }
+        
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; visibility: hidden; transform: scale(0.98);
+            transition: all 0.4s ease; 
+            padding: 40px 50px 80px 50px; /* Margen inferior para que no choque con los botones */
+            display: flex; flex-direction: column;
+        }
+
+        /* Activación de Diapositivas */
+        #slide1:checked ~ .slides-wrapper .slide-1, #slide2:checked ~ .slides-wrapper .slide-2,
+        #slide3:checked ~ .slides-wrapper .slide-3, #slide4:checked ~ .slides-wrapper .slide-4,
+        #slide5:checked ~ .slides-wrapper .slide-5, #slide6:checked ~ .slides-wrapper .slide-6,
+        #slide7:checked ~ .slides-wrapper .slide-7, #slide8:checked ~ .slides-wrapper .slide-8,
+        #slide9:checked ~ .slides-wrapper .slide-9 { opacity: 1; visibility: visible; transform: scale(1); }
+
+        /* Encabezados */
+        .slide-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+        .slide-icon { font-size: 1.6rem; color: var(--accent-blue); }
+        .slide-title { font-size: 1.8rem; font-weight: 700; }
+        .slide-title span { color: var(--accent-blue); }
+
+        /* Controles Inferiores */
+        .controls-footer {
+            position: absolute; bottom: 15px; left: 50px; right: 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid var(--border-color); padding-top: 12px; z-index: 100;
+            background-color: var(--bg-main);
+        }
+        .nav-btn {
+            background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);
+            padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: none;
+            user-select: none;
+        }
+        .nav-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .slide-dots { display: flex; gap: 8px; }
+        .dot-label { width: 9px; height: 9px; border-radius: 50%; background-color: var(--border-color); cursor: pointer; }
+
+        /* Visibilidad Dinámica de Botones */
+        #slide1:checked ~ .controls-footer .btn-next-2,
+        #slide2:checked ~ .controls-footer .btn-prev-1, #slide2:checked ~ .controls-footer .btn-next-3,
+        #slide3:checked ~ .controls-footer .btn-prev-2, #slide3:checked ~ .controls-footer .btn-next-4,
+        #slide4:checked ~ .controls-footer .btn-prev-3, #slide4:checked ~ .controls-footer .btn-next-5,
+        #slide5:checked ~ .controls-footer .btn-prev-4, #slide5:checked ~ .controls-footer .btn-next-6,
+        #slide6:checked ~ .controls-footer .btn-prev-5, #slide6:checked ~ .controls-footer .btn-next-7,
+        #slide7:checked ~ .controls-footer .btn-prev-6, #slide7:checked ~ .controls-footer .btn-next-8,
+        #slide8:checked ~ .controls-footer .btn-prev-7, #slide8:checked ~ .controls-footer .btn-next-9,
+        #slide9:checked ~ .controls-footer .btn-prev-8 { display: block; }
+
+        #slide1:checked ~ .controls-footer .dot-1, #slide2:checked ~ .controls-footer .dot-2,
+        #slide3:checked ~ .controls-footer .dot-3, #slide4:checked ~ .controls-footer .dot-4,
+        #slide5:checked ~ .controls-footer .dot-5, #slide6:checked ~ .controls-footer .dot-6,
+        #slide7:checked ~ .controls-footer .dot-7, #slide8:checked ~ .controls-footer .dot-8,
+        #slide9:checked ~ .controls-footer .dot-9 { background-color: var(--accent-blue); box-shadow: 0 0 8px var(--accent-blue); }
+
+        /* Bloques de Contenido */
+        .desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; border-left: 4px solid var(--accent-blue); }
+        .text-highlight { color: var(--accent-blue); font-weight: 600; }
+        
+        /* Swagger Mock en CSS */
+        .sw-container { background: #1b1b1b; border-radius: 6px; padding: 12px; font-family: monospace; font-size: 0.8rem; height: 220px; overflow-y: auto; text-align: left; }
+        .sw-tag { color: #fff; font-weight: bold; border-bottom: 1px solid #333; padding-bottom: 5px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .sw-item { display: flex; align-items: center; padding: 5px; margin-bottom: 5px; border-radius: 4px; border: 1px solid transparent; }
+        .sw-m { padding: 2px 8px; border-radius: 3px; font-weight: bold; color: #fff; margin-right: 12px; font-size: 0.7rem; width: 60px; text-align: center; }
+        .sw-g { background: rgba(97,175,254,0.1); border-color: #61affe; } .sw-g .sw-m { background: #61affe; }
+        .sw-p { background: rgba(73,204,144,0.1); border-color: #49cc90; } .sw-p .sw-m { background: #49cc90; }
+        .sw-d { background: rgba(249,62,62,0.1); border-color: #f93e3e; } .sw-d .sw-m { background: #f93e3e; }
+        
+        /* Flujo Real Línea de Tiempo */
+        .timeline { display: flex; flex-direction: column; gap: 12px; position: relative; padding-left: 20px; }
+        .timeline::before { content: ''; position: absolute; left: 5px; top: 5px; bottom: 5px; width: 2px; background: var(--border-color); }
+        .tl-step { position: relative; }
+        .tl-step::before { content: '●'; position: absolute; left: -20px; color: var(--accent-blue); font-size: 0.9rem; background: var(--bg-main); }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <input type="radio" name="nav" id="slide1" checked>
+        <input type="radio" name="nav" id="slide2">
+        <input type="radio" name="nav" id="slide3">
+        <input type="radio" name="nav" id="slide4">
+        <input type="radio" name="nav" id="slide5">
+        <input type="radio" name="nav" id="slide6">
+        <input type="radio" name="nav" id="slide7">
+        <input type="radio" name="nav" id="slide8">
+        <input type="radio" name="nav" id="slide9">
+
+        <div class="slides-wrapper">
+            
+            <div class="slide slide-1" style="justify-content: center; align-items: center; text-align: center;">
+                <div style="text-transform: uppercase; letter-spacing: 2px; color: var(--accent-blue); font-size: 0.85rem; margin-bottom: 10px; font-weight: bold;">Proyecto Backend Architecture</div>
+                <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 10px; line-height: 1.2;">Ecosistema <span style="color: var(--accent-neon);">ms-ecommerce</span></h1>
+                <p class="desc" style="font-size: 1.15rem; max-width: 650px;">“Arquitectura Modular, Escalable y Segura basada en Microservicios”</p>
+            </div>
+
+            <div class="slide slide-2">
+                <div class="slide-header"><div class="slide-icon">🏛️</div><h2 class="slide-title">1. Arquitectura: <span>Microservicios Desacoplados</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Diseño de alta disponibilidad basado en la total autonomía de componentes de negocio.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="text-highlight" style="margin-bottom: 5px; font-size: 1.1rem;">Descentralización Funcional</h3>
+                        <p class="desc" style="font-size: 0.9rem;">El sistema se divide en dominios especializados: <span style="color:#fff;">ms-products, ms-orders, ms-customers, ms-inventory y ms-payments</span>. Si un servicio falla, los demás siguen operativos.</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent-orange);">
+                        <h3 style="color: var(--accent-orange); margin-bottom: 5px; font-size: 1.1rem;">Database per Service Pattern</h3>
+                        <p class="desc" style="font-size: 0.9rem;">Cada microservicio es dueño absoluto de su propia base de datos (PostgreSQL/MySQL). Ningún servicio accede directamente a las tablas de otro, eliminando el acoplamiento rígido.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide slide-3">
+                <div class="slide-header"><div class="slide-icon">📊</div><h2 class="slide-title">2. Diseño Interno: <span>Capas CSR Homogéneas</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Estructura de responsabilidades única aplicada de manera idéntica en cada microservicio.</p>
+                <div class="grid-3">
+                    <div class="card">
+                        <div style="background: rgba(88,166,255,0.1); color: var(--accent-blue); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; width: max-content; font-family: monospace; margin-bottom: 8px;">@RestController</div>
+                        <h4 style="margin-bottom: 5px; font-size: 1rem;">Controller Layer</h4>
+                        <p class="desc" style="font-size: 0.85rem;">Frontera de red. Expone endpoints HTTP, intercepta peticiones, valida formatos y responde con los códigos de estado adecuados.</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent-neon);">
+                        <div style="background: rgba(126,231,135,0.1); color: var(--accent-neon); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; width: max-content; font-family: monospace; margin-bottom: 8px;">@Service</div>
+                        <h4 style="margin-bottom: 5px; font-size: 1rem;">Service Layer</h4>
+                        <p class="desc" style="font-size: 0.85rem;">Cerebro del sistema. Aloja de manera estricta las reglas del negocio, el control de las transacciones y la orquestación de flujos.</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent-orange);">
+                        <div style="background: rgba(240,136,62,0.1); color: var(--accent-orange); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; width: max-content; font-family: monospace; margin-bottom: 8px;">@Repository</div>
+                        <h4 style="margin-bottom: 5px; font-size: 1rem;">Repository Layer</h4>
+                        <p class="desc" style="font-size: 0.85rem;">Acceso a Datos. Interfaces abstractas soportadas por Spring Data JPA para realizar lecturas y escrituras eficientes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide slide-4">
+                <div class="slide-header"><div class="slide-icon">🛡️</div><h2 class="slide-title">3. Contratos de Datos: <span>Patrón DTO</span></h2></div>
+                <div class="grid-2">
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <p class="desc" style="font-size: 0.9rem;">El patrón <span class="text-highlight">Data Transfer Object</span> actúa como un escudo perimetral para proteger la integridad de la aplicación.</p>
+                        <div class="card" style="padding: 10px;"><h4 class="text-highlight" style="font-size: 0.95rem;">Seguridad (Over-posting)</h4><p class="desc" style="font-size: 0.85rem;">Evita que un cliente malicioso modifique columnas sensibles enviando campos extra.</p></div>
+                        <div class="card" style="padding: 10px; border-left-color: var(--accent-neon);"><h4 style="color: var(--accent-neon); font-size: 0.95rem;">Aislamiento de Entidades</h4><p class="desc" style="font-size: 0.85rem;">La estructura relacional de la BD (`@Entity`) jamás se expone al exterior de la red.</p></div>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent-orange); display: flex; flex-direction: column; justify-content: center;">
+                        <h4 style="color: var(--accent-orange); margin-bottom: 8px; font-size: 1rem;">Modelos de Entrada/Salida:</h4>
+                        <ul class="desc" style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem;">
+                            <li>📦 <span class="text-highlight">ProductoRequestDTO:</span> Validación estricta en origen al crear registros.</li>
+                            <li>📤 <span class="text-highlight">ProductoResponseDTO:</span> Estructura limpia y optimizada para el cliente.</li>
+                            <li>📦 <span class="text-highlight">MarcaDTO / CategoriaDTO</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide slide-5">
+                <div class="slide-header"><div class="slide-icon">📖</div><h2 class="slide-title">4. Documentación: <span>Swagger UI Integrado</span></h2></div>
+                <p class="desc" style="margin-bottom: 10px; font-size: 0.9rem;">Portal interactivo generado automáticamente en tiempo de ejecución mediante OpenAPI.</p>
+                <div class="sw-container">
+                    <div class="sw-tag">producto-controller <span>v1</span></div>
+                    <div class="sw-item sw-g"><span class="sw-m">GET</span> <span style="color:#fff;">/api/v1/productos</span> <span style="color: var(--text-secondary); margin-left: auto;">Listar Catálogo</span></div>
+                    <div class="sw-item sw-p"><span class="sw-m">POST</span> <span style="color:#fff;">/api/v1/productos</span> <span style="color: var(--text-secondary); margin-left: auto;">Crear Nuevo Producto</span></div>
+                    <div class="sw-item sw-g"><span class="sw-m">GET</span> <span style="color:#fff;">/api/v1/productos/{id}</span> <span style="color: var(--text-secondary); margin-left: auto;">Buscar por ID</span></div>
+                    <div class="sw-item sw-d"><span class="sw-m">DELETE</span> <span style="color:#fff;">/api/v1/productos/{id}</span> <span style="color: var(--text-secondary); margin-left: auto;">Eliminar Registro</span></div>
+                    <div style="margin-top: 10px; font-weight: bold; color: #aaa; font-size: 0.85rem;">Schemas ^</div>
+                    <div style="color: #666; font-size: 0.75rem; margin-top: 3px;">• ProductoRequestDTO { nombre, precio, categoriaId }</div>
+                    <div style="color: #666; font-size: 0.75rem;">• ProductoResponseDTO { id, nombre, precio, marca, categoria }</div>
+                </div>
+            </div>
+
+            <div class="slide slide-6">
+                <div class="slide-header"><div class="slide-icon">🔄</div><h2 class="slide-title">5. Ciclo de Vida: <span>Flujo Real de Petición</span></h2></div>
+                <p class="desc" style="margin-bottom: 12px; font-size: 0.9rem;">Caso práctico: Trazabilidad exacta al ejecutar un <span class="text-highlight">POST /api/v1/productos</span>.</p>
+                <div class="timeline">
+                    <div class="tl-step"><h4 class="text-highlight" style="font-size: 0.95rem;">1. Entrada e Intercepción (Controller)</h4><p class="desc" style="font-size: 0.85rem;">El cliente envía el JSON. `ProductoController` captura el payload, ejecuta `@Valid` contra el `ProductoRequestDTO` y valida los tipos de datos entrantes.</p></div>
+                    <div class="tl-step"><h4 style="color: var(--accent-neon); font-size: 0.95rem;">2. Lógica y Transformación (Service)</h4><p class="desc" style="font-size: 0.85rem;">El controlador delega al `ProductoService`. El servicio procesa las reglas de negocio (ej. verificar stock/categorías) y mapea el DTO hacia la Entidad interna.</p></div>
+                    <div class="tl-step"><h4 style="color: var(--accent-orange); font-size: 0.95rem;">3. Persistencia y Respuesta (Repository)</h4><p class="desc" style="font-size: 0.85rem;">`ProductoRepository` impacta la base de datos de manera segura. El servicio transforma el resultado a `ProductoResponseDTO` y el cliente recibe un `201 Created` impecable.</p></div>
+                </div>
+            </div>
+
+            <div class="slide slide-7">
+                <div class="slide-header"><div class="slide-icon">🛠️</div><h2 class="slide-title">6. Stack Tecnológico: <span>Ecosistema Corporativo</span></h2></div>
+                <div class="grid-2" style="margin-top: 10px;">
+                    <div class="card">
+                        <h4 class="text-highlight" style="margin-bottom: 5px; font-size: 1rem;">Core Backend Framework</h4>
+                        <p class="desc" style="font-size: 0.85rem;">• <span style="color:#fff; font-weight: 600;">Java & Spring Boot:</span> Base robusta, tipado estricto y alto rendimiento.<br>• <span style="color:#fff; font-weight: 600;">Spring Data JPA:</span> Abstracción de datos segura mediante Hibernate.</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent-neon);">
+                        <h4 style="color: var(--accent-neon); margin-bottom: 5px; font-size: 1rem;">Cloud & DevOps Infrastructure</h4>
+                        <p class="desc" style="font-size: 0.85rem;">• <span style="color:#fff; font-weight: 600;">Spring Cloud Gateway & Eureka:</span> Enrutamiento unificado y mapeo dinámico.<br>• <span style="color:#fff; font-weight: 600;">Docker & Redis:</span> Contenedores portables y caché en memoria ultrarrápida.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide slide-8">
+                <div class="slide-header"><div class="slide-icon">📈</div><h2 class="slide-title">7. Resultados: <span>Atributos de Calidad</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Métricas de valor e impacto arquitectónico directo sobre el producto.</p>
+                <div class="grid-3">
+                    <div class="card" style="border-left-color: var(--accent-neon);">
+                        <h4 style="color:var(--accent-neon); margin-bottom: 5px; font-size: 1rem;">Escalabilidad</h4>
+                        <p class="desc" style="font-size: 0.8rem;">En eventos de alta demanda, podemos clonar múltiples instancias de `ms-products` de forma aislada sin afectar otros módulos.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-highlight" style="margin-bottom: 5px; font-size: 1rem;">Mantenimiento Ágil</h4>
+                        <p class="desc" style="font-size: 0.8rem;">El estricto desacoplamiento por capas CSR asegura que cualquier programador sepa exactamente dónde buscar o expandir código.</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent-orange);">
+                        <h4 style="color:var(--accent-orange); margin-bottom: 5px; font-size: 1rem;">Seguridad</h4>
+                        <p class="desc" style="font-size: 0.8rem;">La inclusión del patrón DTO en las fronteras de código mitiga de raíz fugas de información e inyecciones masivas de datos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide slide-9" style="justify-content: center; align-items: center; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 10px;">🎯</div>
+                <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 10px;">Arquitectura Lista para Producción</h2>
+                <p class="desc" style="font-size: 1.1rem; max-width: 750px; margin-bottom: 20px;">`ms-ecommerce` implementa un diseño backend desacoplado, seguro por estándar, altamente mantenible y alineado con los requerimientos modernos de la ingeniería de software a nivel Enterprise.</p>
+                <div style="border: 1px solid var(--border-color); padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; background: var(--bg-card); font-weight: bold; color: var(--accent-blue);">Muchas Gracias • Preguntas y Respuestas</div>
+            </div>
+
+        </div>
+
+        <div class="controls-footer">
+            <div class="nav-buttons">
+                <label for="slide1" class="nav-btn btn-prev-1">⬅ Atrás</label>
+                <label for="slide2" class="nav-btn btn-prev-2">⬅ Atrás</label>
+                <label for="slide3" class="nav-btn btn-prev-3">⬅ Atrás</label>
+                <label for="slide4" class="nav-btn btn-prev-4">⬅ Atrás</label>
+                <label for="slide5" class="nav-btn btn-prev-5">⬅ Atrás</label>
+                <label for="slide6" class="nav-btn btn-prev-6">⬅ Atrás</label>
+                <label for="slide7" class="nav-btn btn-prev-7">⬅ Atrás</label>
+                <label for="slide8" class="nav-btn btn-prev-8">⬅ Atrás</label>
+            </div>
+            
+            <div class="slide-dots">
+                <label for="slide1" class="dot-label dot-1"></label>
+                <label for="slide2" class="dot-label dot-2"></label>
+                <label for="slide3" class="dot-label dot-3"></label>
+                <label for="slide4" class="dot-label dot-4"></label>
+                <label for="slide5" class="dot-label dot-5"></label>
+                <label for="slide6" class="dot-label dot-6"></label>
+                <label for="slide7" class="dot-label dot-7"></label>
+                <label for="slide8" class="dot-label dot-8"></label>
+                <label for="slide9" class="dot-label dot-9"></label>
+            </div>
+
+            <div class="nav-buttons">
+                <label for="slide2" class="nav-btn btn-next-2">Siguiente ➡</label>
+                <label for="slide3" class="nav-btn btn-next-3">Siguiente ➡</label>
+                <label for="slide4" class="nav-btn btn-next-4">Siguiente ➡</label>
+                <label for="slide5" class="nav-btn btn-next-5">Siguiente ➡</label>
+                <label for="slide6" class="nav-btn btn-next-6">Siguiente ➡</label>
+                <label for="slide7" class="nav-btn btn-next-7">Siguiente ➡</label>
+                <label for="slide8" class="nav-btn btn-next-8">Siguiente ➡</label>
+                <label for="slide9" class="nav-btn btn-next-9">Siguiente ➡</label>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
