@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentación ms-ecommerce</title>
+    <title>Tercera Evaluación Proyecto de Fullstack I - ms-ecommerce</title>
     <style>
         :root {
             --bg-main: #0d1117;
@@ -15,6 +15,7 @@
             --accent-blue: #58a6ff;
             --accent-orange: #f0883e;
             --accent-red: #ff7b72;
+            --accent-purple: #bc8cff;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -31,19 +32,28 @@
         
         input[type="radio"] { display: none; }
 
-        /* Contenedor Adaptable a cualquier pantalla */
         .presentation-container {
             width: 100%;
-            max-width: 1100px;
-            height: 85vh;
-            min-height: 540px;
-            max-height: 650px;
+            max-width: 1200px;
+            height: 90vh;
+            min-height: 640px;
+            max-height: 780px;
             background-color: var(--bg-main);
             border: 1px solid var(--border-color);
             border-radius: 12px;
             position: relative;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
             overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .presentation-container:fullscreen {
+            max-width: none;
+            max-height: none;
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            border-radius: 0;
         }
 
         .slides-wrapper { width: 100%; height: 100%; position: relative; }
@@ -52,40 +62,48 @@
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             opacity: 0; visibility: hidden; transform: scale(0.98);
             transition: all 0.4s ease; 
-            padding: 40px 50px 80px 50px; /* Margen inferior para que no choque con los botones */
+            padding: 40px 60px 90px 60px;
             display: flex; flex-direction: column;
         }
 
-        /* Activación de Diapositivas */
+        /* Enlaces lógicos de navegación */
         #slide1:checked ~ .slides-wrapper .slide-1, #slide2:checked ~ .slides-wrapper .slide-2,
         #slide3:checked ~ .slides-wrapper .slide-3, #slide4:checked ~ .slides-wrapper .slide-4,
         #slide5:checked ~ .slides-wrapper .slide-5, #slide6:checked ~ .slides-wrapper .slide-6,
         #slide7:checked ~ .slides-wrapper .slide-7, #slide8:checked ~ .slides-wrapper .slide-8,
-        #slide9:checked ~ .slides-wrapper .slide-9 { opacity: 1; visibility: visible; transform: scale(1); }
+        #slide9:checked ~ .slides-wrapper .slide-9, #slide10:checked ~ .slides-wrapper .slide-10,
+        #slide11:checked ~ .slides-wrapper .slide-11, #slide12:checked ~ .slides-wrapper .slide-12 { 
+            opacity: 1; visibility: visible; transform: scale(1); 
+        }
 
-        /* Encabezados */
-        .slide-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
-        .slide-icon { font-size: 1.6rem; color: var(--accent-blue); }
+        .slide-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+        .slide-icon { font-size: 1.8rem; color: var(--accent-blue); }
         .slide-title { font-size: 1.8rem; font-weight: 700; }
-        .slide-title span { color: var(--accent-blue); }
+        .slide-title span { color: var(--accent-neon); }
 
-        /* Controles Inferiores */
         .controls-footer {
-            position: absolute; bottom: 15px; left: 50px; right: 50px;
+            position: absolute; bottom: 20px; left: 60px; right: 60px;
             display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px solid var(--border-color); padding-top: 12px; z-index: 100;
+            border-top: 1px solid var(--border-color); padding-top: 15px; z-index: 100;
             background-color: var(--bg-main);
         }
         .nav-btn {
             background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);
-            padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: none;
+            padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 600; display: none;
             user-select: none;
         }
         .nav-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
-        .slide-dots { display: flex; gap: 8px; }
-        .dot-label { width: 9px; height: 9px; border-radius: 50%; background-color: var(--border-color); cursor: pointer; }
+        
+        .fs-toggle-btn {
+            background-color: #21262d; border: 1px solid var(--border-color); color: var(--accent-blue);
+            padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+        }
+        .fs-toggle-btn:hover { background-color: var(--bg-card); border-color: var(--accent-blue); }
 
-        /* Visibilidad Dinámica de Botones */
+        .slide-dots { display: flex; gap: 6px; align-items: center; }
+        .dot-label { width: 8px; height: 8px; border-radius: 50%; background-color: var(--border-color); cursor: pointer; }
+
+        /* Activar botones correctos según la diapositiva activa */
         #slide1:checked ~ .controls-footer .btn-next-2,
         #slide2:checked ~ .controls-footer .btn-prev-1, #slide2:checked ~ .controls-footer .btn-next-3,
         #slide3:checked ~ .controls-footer .btn-prev-2, #slide3:checked ~ .controls-footer .btn-next-4,
@@ -94,40 +112,51 @@
         #slide6:checked ~ .controls-footer .btn-prev-5, #slide6:checked ~ .controls-footer .btn-next-7,
         #slide7:checked ~ .controls-footer .btn-prev-6, #slide7:checked ~ .controls-footer .btn-next-8,
         #slide8:checked ~ .controls-footer .btn-prev-7, #slide8:checked ~ .controls-footer .btn-next-9,
-        #slide9:checked ~ .controls-footer .btn-prev-8 { display: block; }
+        #slide9:checked ~ .controls-footer .btn-prev-8, #slide9:checked ~ .controls-footer .btn-next-10,
+        #slide10:checked ~ .controls-footer .btn-prev-9, #slide10:checked ~ .controls-footer .btn-next-11,
+        #slide11:checked ~ .controls-footer .btn-prev-10, #slide11:checked ~ .controls-footer .btn-next-12,
+        #slide12:checked ~ .controls-footer .btn-prev-11 { display: block; }
 
         #slide1:checked ~ .controls-footer .dot-1, #slide2:checked ~ .controls-footer .dot-2,
         #slide3:checked ~ .controls-footer .dot-3, #slide4:checked ~ .controls-footer .dot-4,
         #slide5:checked ~ .controls-footer .dot-5, #slide6:checked ~ .controls-footer .dot-6,
         #slide7:checked ~ .controls-footer .dot-7, #slide8:checked ~ .controls-footer .dot-8,
-        #slide9:checked ~ .controls-footer .dot-9 { background-color: var(--accent-blue); box-shadow: 0 0 8px var(--accent-blue); }
+        #slide9:checked ~ .controls-footer .dot-9, #slide10:checked ~ .controls-footer .dot-10,
+        #slide11:checked ~ .controls-footer .dot-11, #slide12:checked ~ .controls-footer .dot-12 { 
+            background-color: var(--accent-blue); box-shadow: 0 0 8px var(--accent-blue); 
+        }
 
-        /* Bloques de Contenido */
         .desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-        .card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; border-left: 4px solid var(--accent-blue); }
+        
+        .card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; border-top: 3px solid var(--accent-blue); position: relative; }
         .text-highlight { color: var(--accent-blue); font-weight: 600; }
         
-        /* Swagger Mock en CSS */
-        .sw-container { background: #1b1b1b; border-radius: 6px; padding: 12px; font-family: monospace; font-size: 0.8rem; height: 220px; overflow-y: auto; text-align: left; }
-        .sw-tag { color: #fff; font-weight: bold; border-bottom: 1px solid #333; padding-bottom: 5px; margin-bottom: 8px; display: flex; justify-content: space-between; }
-        .sw-item { display: flex; align-items: center; padding: 5px; margin-bottom: 5px; border-radius: 4px; border: 1px solid transparent; }
-        .sw-m { padding: 2px 8px; border-radius: 3px; font-weight: bold; color: #fff; margin-right: 12px; font-size: 0.7rem; width: 60px; text-align: center; }
+        /* Simulación Interactiva de Swagger UI */
+        .sw-container { background: #1b1b1b; border-radius: 6px; padding: 15px; font-family: monospace; font-size: 0.75rem; height: 280px; overflow-y: auto; text-align: left; border: 1px solid var(--border-color); }
+        .sw-tag { color: #fff; font-weight: bold; border-bottom: 1px solid #333; padding-bottom: 5px; margin-bottom: 10px; display: flex; justify-content: space-between; font-size: 0.85rem; }
+        .sw-item { display: flex; align-items: center; padding: 6px; margin-bottom: 6px; border-radius: 4px; border: 1px solid transparent; font-weight: bold; }
+        .sw-m { padding: 3px 6px; border-radius: 3px; font-weight: bold; color: #fff; margin-right: 12px; font-size: 0.65rem; width: 60px; text-align: center; }
         .sw-g { background: rgba(97,175,254,0.1); border-color: #61affe; } .sw-g .sw-m { background: #61affe; }
         .sw-p { background: rgba(73,204,144,0.1); border-color: #49cc90; } .sw-p .sw-m { background: #49cc90; }
         .sw-d { background: rgba(249,62,62,0.1); border-color: #f93e3e; } .sw-d .sw-m { background: #f93e3e; }
+        .sw-pu { background: rgba(240,136,62,0.1); border-color: var(--accent-orange); } .sw-pu .sw-m { background: var(--accent-orange); }
+        .sw-pa { background: rgba(188,140,255,0.1); border-color: var(--accent-purple); } .sw-pa .sw-m { background: var(--accent-purple); }
+
+        /* Pipeline Visual */
+        .pipeline-container { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; }
+        .pipe-step { display: flex; align-items: center; background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 6px; border-left: 4px solid var(--accent-blue); }
+        .pipe-num { background: var(--accent-blue); color: #000; font-weight: bold; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 0.8rem; flex-shrink: 0; }
+        .pipe-service { background: #21262d; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; color: var(--accent-neon); margin-right: 12px; border: 1px solid var(--border-color); font-family: monospace; }
         
-        /* Flujo Real Línea de Tiempo */
-        .timeline { display: flex; flex-direction: column; gap: 12px; position: relative; padding-left: 20px; }
-        .timeline::before { content: ''; position: absolute; left: 5px; top: 5px; bottom: 5px; width: 2px; background: var(--border-color); }
-        .tl-step { position: relative; }
-        .tl-step::before { content: '●'; position: absolute; left: -20px; color: var(--accent-blue); font-size: 0.9rem; background: var(--bg-main); }
+        .badge { background: #21262d; border: 1px solid var(--border-color); color: var(--text-primary); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; font-family: monospace; }
     </style>
 </head>
 <body>
 
-    <div class="presentation-container">
+    <div class="presentation-container" id="presentationContainer">
         <input type="radio" name="nav" id="slide1" checked>
         <input type="radio" name="nav" id="slide2">
         <input type="radio" name="nav" id="slide3">
@@ -137,134 +166,262 @@
         <input type="radio" name="nav" id="slide7">
         <input type="radio" name="nav" id="slide8">
         <input type="radio" name="nav" id="slide9">
+        <input type="radio" name="nav" id="slide10">
+        <input type="radio" name="nav" id="slide11">
+        <input type="radio" name="nav" id="slide12">
 
         <div class="slides-wrapper">
             
             <div class="slide slide-1" style="justify-content: center; align-items: center; text-align: center;">
-                <div style="text-transform: uppercase; letter-spacing: 2px; color: var(--accent-blue); font-size: 0.85rem; margin-bottom: 10px; font-weight: bold;">Proyecto Backend Architecture</div>
-                <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 10px; line-height: 1.2;">Ecosistema <span style="color: var(--accent-neon);">ms-ecommerce</span></h1>
-                <p class="desc" style="font-size: 1.15rem; max-width: 650px;">“Arquitectura Modular, Escalable y Segura basada en Microservicios”</p>
+                <h1 style="font-size: 2.8rem; font-weight: 800; line-height: 1.3; max-width: 950px; margin-bottom: 25px;">
+                    Tercera Evaluación Proyecto de Fullstack I<br>
+                    <span style="color: var(--accent-neon); font-size: 2.4rem;">Microservicios - Proyecto ms-ecommerce</span>
+                </h1>
+                <p class="desc" style="font-size: 1.15rem; max-width: 800px; color: var(--text-secondary);">
+                    Demostración de desacoplamiento de microservicios y flujos mediante Spring Boot
+                </p>
             </div>
 
             <div class="slide slide-2">
-                <div class="slide-header"><div class="slide-icon">🏛️</div><h2 class="slide-title">1. Arquitectura: <span>Microservicios Desacoplados</span></h2></div>
-                <p class="desc" style="margin-bottom: 15px;">Diseño de alta disponibilidad basado en la total autonomía de componentes de negocio.</p>
+                <div class="slide-header"><div class="slide-icon">⚖️</div><h2 class="slide-title">Justificación de Diseño: <span>Monolito vs Microservicios</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Análisis de riesgos lógicos y operativos asociados a la infraestructura de una tienda online tradicional.</p>
                 <div class="grid-2">
-                    <div class="card">
-                        <h3 class="text-highlight" style="margin-bottom: 5px; font-size: 1.1rem;">Descentralización Funcional</h3>
-                        <p class="desc" style="font-size: 0.9rem;">El sistema se divide en dominios especializados: <span style="color:#fff;">ms-products, ms-orders, ms-customers, ms-inventory y ms-payments</span>. Si un servicio falla, los demás siguen operativos.</p>
+                    <div class="card" style="border-top-color: var(--accent-red);">
+                        <h3 style="color: var(--accent-red); margin-bottom: 10px; font-size: 1.1rem;">La Rigidez del Monolito</h3>
+                        <p class="desc" style="font-size: 0.9rem; margin-bottom: 8px;">• Catálogo, clientes, stock y pagos conviven acoplados en una única base de código y base de datos relacional masiva.</p>
+                        <p class="desc" style="font-size: 0.9rem; margin-bottom: 8px;">• <strong>Efecto Dominó:</strong> Un error inesperado o caída de la pasarela de pagos bloquea por completo la navegación del catálogo de artículos.</p>
+                        <p class="desc" style="font-size: 0.9rem;">• Genera alta fricción para mantenimientos parciales y ralentiza el ciclo de desarrollo continuo del equipo.</p>
                     </div>
-                    <div class="card" style="border-left-color: var(--accent-orange);">
-                        <h3 style="color: var(--accent-orange); margin-bottom: 5px; font-size: 1.1rem;">Database per Service Pattern</h3>
-                        <p class="desc" style="font-size: 0.9rem;">Cada microservicio es dueño absoluto de su propia base de datos (PostgreSQL/MySQL). Ningún servicio accede directamente a las tablas de otro, eliminando el acoplamiento rígido.</p>
+                    <div class="card" style="border-top-color: var(--accent-neon);">
+                        <h3 style="color: var(--accent-neon); margin-bottom: 10px; font-size: 1.1rem;">La Autonomía por Dominios</h3>
+                        <p class="desc" style="font-size: 0.9rem; margin-bottom: 8px;">• Separación de responsabilidades lógicas en servicios totalmente independientes y especializados.</p>
+                        <p class="desc" style="font-size: 0.9rem; margin-bottom: 8px;">• <strong>Aislamiento de Fallos:</strong> Si un módulo transaccional se interrumpe, el flujo perimetral del ecosistema sigue operativo.</p>
+                        <p class="desc" style="font-size: 0.9rem;">• Despliegues ágiles de código y facilidad para escalar de forma quirúrgica los recursos del hardware de la nube.</p>
                     </div>
                 </div>
             </div>
 
             <div class="slide slide-3">
-                <div class="slide-header"><div class="slide-icon">📊</div><h2 class="slide-title">2. Diseño Interno: <span>Capas CSR Homogéneas</span></h2></div>
-                <p class="desc" style="margin-bottom: 15px;">Estructura de responsabilidades única aplicada de manera idéntica en cada microservicio.</p>
-                <div class="grid-3">
-                    <div class="card">
-                        <div style="background: rgba(88,166,255,0.1); color: var(--accent-blue); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; width: max-content; font-family: monospace; margin-bottom: 8px;">@RestController</div>
-                        <h4 style="margin-bottom: 5px; font-size: 1rem;">Controller Layer</h4>
-                        <p class="desc" style="font-size: 0.85rem;">Frontera de red. Expone endpoints HTTP, intercepta peticiones, valida formatos y responde con los códigos de estado adecuados.</p>
-                    </div>
-                    <div class="card" style="border-left-color: var(--accent-neon);">
-                        <div style="background: rgba(126,231,135,0.1); color: var(--accent-neon); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; width: max-content; font-family: monospace; margin-bottom: 8px;">@Service</div>
-                        <h4 style="margin-bottom: 5px; font-size: 1rem;">Service Layer</h4>
-                        <p class="desc" style="font-size: 0.85rem;">Cerebro del sistema. Aloja de manera estricta las reglas del negocio, el control de las transacciones y la orquestación de flujos.</p>
-                    </div>
-                    <div class="card" style="border-left-color: var(--accent-orange);">
-                        <div style="background: rgba(240,136,62,0.1); color: var(--accent-orange); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; width: max-content; font-family: monospace; margin-bottom: 8px;">@Repository</div>
-                        <h4 style="margin-bottom: 5px; font-size: 1rem;">Repository Layer</h4>
-                        <p class="desc" style="font-size: 0.85rem;">Acceso a Datos. Interfaces abstractas soportadas por Spring Data JPA para realizar lecturas y escrituras eficientes.</p>
-                    </div>
-                </div>
+                <div class="slide-header"><div class="slide-icon">🎯</div><h2 class="slide-title">Necesidades del Negocio <span>y Solución Técnica</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Cómo la arquitectura responde de manera directa a los requerimientos del e-commerce moderno.</p>
+                <table style="width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); font-size: 0.9rem;">
+                    <thead>
+                        <tr style="background: #21262d; border-bottom: 2px solid var(--border-color); text-align: left; color: var(--accent-blue);">
+                            <th style="padding: 12px; font-weight: bold;">Necesidad del Negocio (Qué se requiere)</th>
+                            <th style="padding: 12px; font-weight: bold;">Implementación Backend (Cómo se resuelve)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; color: #fff;">Exploración fluida del catálogo de artículos.</td>
+                            <td style="padding: 12px;"><span class="badge">ms-productos</span> Desacoplado con optimización de lecturas.</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; color: #fff;">Validación física de existencias previas a la orden.</td>
+                            <td style="padding: 12px;">Interoperabilidad síncrona en tiempo real con <span class="badge">ms-inventario</span>.</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; color: #fff;">Registro formal y trazable de la compra.</td>
+                            <td style="padding: 12px;">Ciclos de estado automatizados dentro de <span class="badge">ms-pedidos</span>.</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; color: #fff;">Procesamiento seguro de medios de pago.</td>
+                            <td style="padding: 12px;">Aislamiento perimetral y canales protegidos en <span class="badge">ms-pagos</span>.</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; color: #fff;">Sincronización automatizada post-venta del almacén.</td>
+                            <td style="padding: 12px;">Actualización correlativa en cadena al aprobar la transacción.</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <div class="slide slide-4">
-                <div class="slide-header"><div class="slide-icon">🛡️</div><h2 class="slide-title">3. Contratos de Datos: <span>Patrón DTO</span></h2></div>
-                <div class="grid-2">
-                    <div style="display: flex; flex-direction: column; gap: 10px;">
-                        <p class="desc" style="font-size: 0.9rem;">El patrón <span class="text-highlight">Data Transfer Object</span> actúa como un escudo perimetral para proteger la integridad de la aplicación.</p>
-                        <div class="card" style="padding: 10px;"><h4 class="text-highlight" style="font-size: 0.95rem;">Seguridad (Over-posting)</h4><p class="desc" style="font-size: 0.85rem;">Evita que un cliente malicioso modifique columnas sensibles enviando campos extra.</p></div>
-                        <div class="card" style="padding: 10px; border-left-color: var(--accent-neon);"><h4 style="color: var(--accent-neon); font-size: 0.95rem;">Aislamiento de Entidades</h4><p class="desc" style="font-size: 0.85rem;">La estructura relacional de la BD (`@Entity`) jamás se expone al exterior de la red.</p></div>
+                <div class="slide-header"><div class="slide-icon">🧩</div><h2 class="slide-title">Estructura del Sistema: <span>Los 5 Dominios</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Descomposición modular: cada nodo administra de forma exclusiva su lógica de almacenamiento.</p>
+                <div class="grid-5">
+                    <div class="card" style="border-top-color: var(--accent-blue);">
+                        <h4 style="color: var(--accent-blue); font-size: 0.9rem; margin-bottom: 6px;">ms-productos</h4>
+                        <p class="desc" style="font-size: 0.75rem;">Administra catálogo, marcas, categorías, SKUs, imágenes y metadatos comerciales.</p>
                     </div>
-                    <div class="card" style="border-left-color: var(--accent-orange); display: flex; flex-direction: column; justify-content: center;">
-                        <h4 style="color: var(--accent-orange); margin-bottom: 8px; font-size: 1rem;">Modelos de Entrada/Salida:</h4>
-                        <ul class="desc" style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem;">
-                            <li>📦 <span class="text-highlight">ProductoRequestDTO:</span> Validación estricta en origen al crear registros.</li>
-                            <li>📤 <span class="text-highlight">ProductoResponseDTO:</span> Estructura limpia y optimizada para el cliente.</li>
-                            <li>📦 <span class="text-highlight">MarcaDTO / CategoriaDTO</span></li>
-                        </ul>
+                    <div class="card" style="border-top-color: var(--accent-purple);">
+                        <h4 style="color: var(--accent-purple); font-size: 0.9rem; margin-bottom: 6px;">ms-usuarios</h4>
+                        <p class="desc" style="font-size: 0.75rem;">Administra clientes, asignación de roles de acceso, perfiles, direcciones de despacho y autenticación.</p>
                     </div>
+                    <div class="card" style="border-top-color: var(--accent-orange);">
+                        <h4 style="color: var(--accent-orange); font-size: 0.9rem; margin-bottom: 6px;">ms-inventario</h4>
+                        <p class="desc" style="font-size: 0.75rem;">Control estricto de stock disponible, alertas de quiebre de existencias y movimientos logísticos.</p>
+                    </div>
+                    <div class="card" style="border-top-color: var(--accent-neon);">
+                        <h4 style="color: var(--accent-neon); font-size: 0.9rem; margin-bottom: 6px;">ms-pedidos</h4>
+                        <p class="desc" style="font-size: 0.75rem;">Gestiona órdenes de compra, cálculos de subtotales y orquestación del ciclo de vida de la venta.</p>
+                    </div>
+                    <div class="card" style="border-top-color: var(--accent-red);">
+                        <h4 style="color: var(--accent-red); font-size: 0.9rem; margin-bottom: 6px;">ms-pagos</h4>
+                        <p class="desc" style="font-size: 0.75rem;">Procesa pagos (tarjetas, transferencias) y registra los estados formales de las auditorías.</p>
+                    </div>
+                </div>
+                <div style="background: rgba(88,166,255,0.05); border: 1px dashed var(--border-color); padding: 12px; border-radius: 6px; margin-top: 15px; text-align: center; font-size: 0.85rem;">
+                    ⚙️ <strong>Patrón Arquitectónico Clave:</strong> <span class="text-highlight">Database per Service</span>. Cada servicio posee su esquema físico privado, garantizando el desacoplamiento absoluto de los datos.
                 </div>
             </div>
 
             <div class="slide slide-5">
-                <div class="slide-header"><div class="slide-icon">📖</div><h2 class="slide-title">4. Documentación: <span>Swagger UI Integrado</span></h2></div>
-                <p class="desc" style="margin-bottom: 10px; font-size: 0.9rem;">Portal interactivo generado automáticamente en tiempo de ejecución mediante OpenAPI.</p>
-                <div class="sw-container">
-                    <div class="sw-tag">producto-controller <span>v1</span></div>
-                    <div class="sw-item sw-g"><span class="sw-m">GET</span> <span style="color:#fff;">/api/v1/productos</span> <span style="color: var(--text-secondary); margin-left: auto;">Listar Catálogo</span></div>
-                    <div class="sw-item sw-p"><span class="sw-m">POST</span> <span style="color:#fff;">/api/v1/productos</span> <span style="color: var(--text-secondary); margin-left: auto;">Crear Nuevo Producto</span></div>
-                    <div class="sw-item sw-g"><span class="sw-m">GET</span> <span style="color:#fff;">/api/v1/productos/{id}</span> <span style="color: var(--text-secondary); margin-left: auto;">Buscar por ID</span></div>
-                    <div class="sw-item sw-d"><span class="sw-m">DELETE</span> <span style="color:#fff;">/api/v1/productos/{id}</span> <span style="color: var(--text-secondary); margin-left: auto;">Eliminar Registro</span></div>
-                    <div style="margin-top: 10px; font-weight: bold; color: #aaa; font-size: 0.85rem;">Schemas ^</div>
-                    <div style="color: #666; font-size: 0.75rem; margin-top: 3px;">• ProductoRequestDTO { nombre, precio, categoriaId }</div>
-                    <div style="color: #666; font-size: 0.75rem;">• ProductoResponseDTO { id, nombre, precio, marca, categoria }</div>
+                <div class="slide-header"><div class="slide-icon">🚀</div><h2 class="slide-title">Atributos de Calidad: <span>Caso de Alta Carga</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Demostración práctica del comportamiento de la infraestructura ante picos masivos de estrés concurrente.</p>
+                <div class="grid-2">
+                    <div class="card" style="border-top-color: var(--accent-orange);">
+                        <h4 style="color:var(--accent-orange); margin-bottom: 8px; font-size:1rem;">Comportamiento Monolítico</h4>
+                        <p class="desc" style="font-size:0.85rem; margin-bottom: 6px;">• Millones de accesos simultáneos al catálogo saturan los hilos de conexión del servidor único.</p>
+                        <p class="desc" style="font-size:0.85rem; margin-bottom: 6px;">• Las consultas masivas bloquean las transacciones críticas escritas en la BD relacional.</p>
+                        <p class="desc" style="font-size:0.85rem; color: var(--accent-red);">• <strong>Fallo Crítico:</strong> El módulo de pagos se desploma de forma colateral por culpa de la sobredemanda de la navegación.</p>
+                    </div>
+                    <div class="card" style="border-top-color: var(--accent-neon);">
+                        <h4 style="color:var(--accent-neon); margin-bottom: 8px; font-size:1rem;">Comportamiento en ms-ecommerce</h4>
+                        <p class="desc" style="font-size:0.85rem; margin-bottom: 6px;">• El 95% del tráfico masivo impacta de manera localizada sobre <span class="text-highlight">ms-productos</span> e <span class="text-highlight">ms-inventario</span>.</p>
+                        <p class="desc" style="font-size:0.85rem; margin-bottom: 6px;">• Mediante balanceadores Cloud, escalamos horizontalmente solo los nodos de catálogo.</p>
+                        <p class="desc" style="font-size:0.85rem; color: var(--accent-neon);">• <strong>Resultado:</strong> Los servicios de facturación y pasarela de pagos operan estables en canales físicos limpios.</p>
+                    </div>
                 </div>
             </div>
 
             <div class="slide slide-6">
-                <div class="slide-header"><div class="slide-icon">🔄</div><h2 class="slide-title">5. Ciclo de Vida: <span>Flujo Real de Petición</span></h2></div>
-                <p class="desc" style="margin-bottom: 12px; font-size: 0.9rem;">Caso práctico: Trazabilidad exacta al ejecutar un <span class="text-highlight">POST /api/v1/productos</span>.</p>
-                <div class="timeline">
-                    <div class="tl-step"><h4 class="text-highlight" style="font-size: 0.95rem;">1. Entrada e Intercepción (Controller)</h4><p class="desc" style="font-size: 0.85rem;">El cliente envía el JSON. `ProductoController` captura el payload, ejecuta `@Valid` contra el `ProductoRequestDTO` y valida los tipos de datos entrantes.</p></div>
-                    <div class="tl-step"><h4 style="color: var(--accent-neon); font-size: 0.95rem;">2. Lógica y Transformación (Service)</h4><p class="desc" style="font-size: 0.85rem;">El controlador delega al `ProductoService`. El servicio procesa las reglas de negocio (ej. verificar stock/categorías) y mapea el DTO hacia la Entidad interna.</p></div>
-                    <div class="tl-step"><h4 style="color: var(--accent-orange); font-size: 0.95rem;">3. Persistencia y Respuesta (Repository)</h4><p class="desc" style="font-size: 0.85rem;">`ProductoRepository` impacta la base de datos de manera segura. El servicio transforma el resultado a `ProductoResponseDTO` y el cliente recibe un `201 Created` impecable.</p></div>
+                <div class="slide-header"><div class="slide-icon">🏛️</div><h2 class="slide-title">Arquitectura Interna: <span>Patrón por Capas CSR</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Estructura homogénea y desacoplada replicada en cada microservicio para aislar responsabilidades técnicas.</p>
+                <div class="grid-3">
+                    <div class="card">
+                        <div style="font-family: monospace; color: var(--accent-blue); font-size: 0.75rem; margin-bottom: 6px;">@RestController</div>
+                        <h4 style="margin-bottom: 6px; font-size: 1rem;">Capa Controller</h4>
+                        <p class="desc" style="font-size: 0.8rem;">Puerta de entrada de la red. Expone endpoints de la API, captura payloads HTTP, delega tareas y define códigos de estado de respuestas estandarizadas.</p>
+                    </div>
+                    <div class="card" style="border-top-color: var(--accent-neon);">
+                        <div style="font-family: monospace; color: var(--accent-neon); font-size: 0.75rem; margin-bottom: 6px;">@Service</div>
+                        <h4 style="margin-bottom: 6px; font-size: 1rem;">Capa Service</h4>
+                        <p class="desc" style="font-size: 0.8rem;">El cerebro operativo. Contiene exclusivamente el algoritmo del negocio de la empresa, validaciones de lógica y gestión de fronteras transaccionales.</p>
+                    </div>
+                    <div class="card" style="border-top-color: var(--accent-orange);">
+                        <div style="font-family: monospace; color: var(--accent-orange); font-size: 0.75rem; margin-bottom: 6px;">@Repository</div>
+                        <h4 style="margin-bottom: 6px; font-size: 1rem;">Capa Repository</h4>
+                        <p class="desc" style="font-size: 0.8rem;">Persistencia pura de datos. Capa de abstracción soportada por Spring Data JPA que se comunica con el motor SQL físico sin escribir sentencias manuales.</p>
+                    </div>
                 </div>
             </div>
 
             <div class="slide slide-7">
-                <div class="slide-header"><div class="slide-icon">🛠️</div><h2 class="slide-title">6. Stack Tecnológico: <span>Ecosistema Corporativo</span></h2></div>
-                <div class="grid-2" style="margin-top: 10px;">
-                    <div class="card">
-                        <h4 class="text-highlight" style="margin-bottom: 5px; font-size: 1rem;">Core Backend Framework</h4>
-                        <p class="desc" style="font-size: 0.85rem;">• <span style="color:#fff; font-weight: 600;">Java & Spring Boot:</span> Base robusta, tipado estricto y alto rendimiento.<br>• <span style="color:#fff; font-weight: 600;">Spring Data JPA:</span> Abstracción de datos segura mediante Hibernate.</p>
+                <div class="slide-header"><div class="slide-icon">🔌</div><h2 class="slide-title">Inversión de Control e <span>Inyección de Dependencias</span></h2></div>
+                <p class="desc" style="margin-bottom: 15px;">Mecanismo automatizado que une de manera elástica los componentes de software en la memoria del servidor.</p>
+                <div class="grid-2">
+                    <div class="card" style="border-top-color: var(--accent-purple);">
+                        <h4 style="color:var(--accent-purple); margin-bottom: 8px; font-size:0.95rem;">El Acoplamiento Débil</h4>
+                        <p class="desc" style="font-size: 0.85rem; margin-bottom: 8px;">• Se eliminó por completo la instanciación manual rígida mediante el operador imperativo <code style="color:var(--accent-red);">new Clase()</code>.</p>
+                        <p class="desc" style="font-size: 0.85rem; margin-bottom: 8px;">• Las clases se declaran mediante sus respectivas **interfaces abstractas** (ej: `ProductoService`).</p>
+                        <p class="desc" style="font-size: 0.85rem;">• Permite que las capas dependan de contratos conceptuales rígidos y no de implementaciones físicas directas.</p>
                     </div>
-                    <div class="card" style="border-left-color: var(--accent-neon);">
-                        <h4 style="color: var(--accent-neon); margin-bottom: 5px; font-size: 1rem;">Cloud & DevOps Infrastructure</h4>
-                        <p class="desc" style="font-size: 0.85rem;">• <span style="color:#fff; font-weight: 600;">Spring Cloud Gateway & Eureka:</span> Enrutamiento unificado y mapeo dinámico.<br>• <span style="color:#fff; font-weight: 600;">Docker & Redis:</span> Contenedores portables y caché en memoria ultrarrápida.</p>
+                    <div class="card" style="border-top-color: var(--accent-blue);">
+                        <h4 style="color:var(--accent-blue); margin-bottom: 8px; font-size:0.95rem;">Inyección Automática por Constructor</h4>
+                        <p class="desc" style="font-size: 0.85rem; margin-bottom: 6px;">• Spring Boot escanea el proyecto al arrancar, detecta los estereotipos e instancia los objetos en memoria (**Beans**).</p>
+                        <p class="desc" style="font-size: 0.85rem; margin-bottom: 6px;">• Al detectar que un `Controller` requiere un servicio, Spring busca el componente calificado y **se lo inyecta automáticamente** en su constructor.</p>
+                        <p class="desc" style="font-size: 0.85rem; font-weight: bold; color: var(--accent-neon);">• Beneficio: Facilita mantenimientos ágiles y permite la inyección de Mockitos en pruebas unitarias.</p>
                     </div>
                 </div>
             </div>
 
             <div class="slide slide-8">
-                <div class="slide-header"><div class="slide-icon">📈</div><h2 class="slide-title">7. Resultados: <span>Atributos de Calidad</span></h2></div>
-                <p class="desc" style="margin-bottom: 15px;">Métricas de valor e impacto arquitectónico directo sobre el producto.</p>
-                <div class="grid-3">
-                    <div class="card" style="border-left-color: var(--accent-neon);">
-                        <h4 style="color:var(--accent-neon); margin-bottom: 5px; font-size: 1rem;">Escalabilidad</h4>
-                        <p class="desc" style="font-size: 0.8rem;">En eventos de alta demanda, podemos clonar múltiples instancias de `ms-products` de forma aislada sin afectar otros módulos.</p>
+                <div class="slide-header"><div class="slide-icon">🛡️</div><h2 class="slide-title">Contratos de Datos: <span>Patrón DTO y Mappers</span></h2></div>
+                <p class="desc" style="margin-bottom: 12px;">Estrategia perimetral de aislamiento para separar los modelos de persistencia del tráfico expuesto en internet.</p>
+                <div class="grid-2">
+                    <div>
+                        <p class="desc" style="font-size: 0.85rem; margin-bottom: 8px;">Las entidades anotadas con <span class="badge">@Entity</span> representan esquemas físicos de tablas y **jamás** se exponen directamente a las llamadas de las aplicaciones clientes.</p>
+                        <div class="card" style="padding: 10px; margin-bottom: 8px; border-top-color: var(--accent-red);">
+                            <h5 style="font-size:0.85rem; color:var(--accent-red); margin-bottom: 3px;">Seguridad contra Over-Posting</h5>
+                            <p class="desc" style="font-size: 0.75rem;">Bloquea ataques maliciosos de inyección de campos que el cliente no posee privilegios de modificar directamente (como roles del sistema o balances financieros).</p>
+                        </div>
+                        <div class="card" style="padding: 10px; border-top-color: var(--accent-neon);">
+                            <h5 style="font-size:0.85rem; color:var(--accent-neon); margin-bottom: 3px;">Uso de Mappers y Sanitización</h5>
+                            <p class="desc" style="font-size: 0.75rem;">La capa Service utiliza utilitarios automáticos para mapear DTOs a Entidades y viceversa, aislando los cambios de la base de datos sin romper los JSON del Frontend.</p>
+                        </div>
                     </div>
-                    <div class="card">
-                        <h4 class="text-highlight" style="margin-bottom: 5px; font-size: 1rem;">Mantenimiento Ágil</h4>
-                        <p class="desc" style="font-size: 0.8rem;">El estricto desacoplamiento por capas CSR asegura que cualquier programador sepa exactamente dónde buscar o expandir código.</p>
-                    </div>
-                    <div class="card" style="border-left-color: var(--accent-orange);">
-                        <h4 style="color:var(--accent-orange); margin-bottom: 5px; font-size: 1rem;">Seguridad</h4>
-                        <p class="desc" style="font-size: 0.8rem;">La inclusión del patrón DTO en las fronteras de código mitiga de raíz fugas de información e inyecciones masivas de datos.</p>
+                    <div class="card" style="border-top-color: var(--accent-orange);">
+                        <h4 style="font-size:0.9rem; color: var(--accent-orange); margin-bottom: 8px;">Modelos de Intercambio del Sistema:</h4>
+                        <div style="display:flex; flex-direction:column; gap:6px; font-family:monospace; font-size:0.75rem;">
+                            <div style="background:#21262d; padding:5px; border-radius:4px; border-left:3px solid var(--accent-blue);">📥 ProductoRequestDTO <span style="color:var(--text-secondary); font-size:0.65rem;">(Validado con @Valid y @NotBlank)</span></div>
+                            <div style="background:#21262d; padding:5px; border-radius:4px; border-left:3px solid var(--accent-neon);">📤 ProductoResponseDTO <span style="color:var(--text-secondary); font-size:0.65rem;">(Payload limpio para el cliente)</span></div>
+                            <div style="background:#21262d; padding:5px; border-radius:4px; border-left:3px solid var(--accent-purple);">📥 MarcaRequestDTO / CategoriaRequestDTO</div>
+                            <div style="background:#21262d; padding:5px; border-radius:4px; border-left:3px solid var(--accent-orange);">📥 ImagenProductoRequestDTO</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="slide slide-9" style="justify-content: center; align-items: center; text-align: center;">
-                <div style="font-size: 2rem; margin-bottom: 10px;">🎯</div>
-                <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 10px;">Arquitectura Lista para Producción</h2>
-                <p class="desc" style="font-size: 1.1rem; max-width: 750px; margin-bottom: 20px;">`ms-ecommerce` implementa un diseño backend desacoplado, seguro por estándar, altamente mantenible y alineado con los requerimientos modernos de la ingeniería de software a nivel Enterprise.</p>
-                <div style="border: 1px solid var(--border-color); padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; background: var(--bg-card); font-weight: bold; color: var(--accent-blue);">Muchas Gracias • Preguntas y Respuestas</div>
+            <div class="slide slide-9">
+                <div class="slide-header"><div class="slide-icon">🔄</div><h2 class="slide-title">Interoperabilidad: <span>Flujo de Compra (Fase I)</span></h2></div>
+                <p class="desc" style="margin-bottom: 10px;">Trazabilidad de la colaboración secuencial de componentes ante una intención de adquisición real.</p>
+                <div class="pipeline-container">
+                    <div class="pipe-step">
+                        <div class="pipe-num">1</div>
+                        <div class="pipe-service">ms-productos</div>
+                        <p class="desc" style="font-size:0.8rem;"><strong style="color:#fff;">Consulta de Catálogo:</strong> El cliente explora y obtiene metadatos, SKUs, imágenes y precios comerciales del artículo.</p>
+                    </div>
+                    <div class="pipe-step" style="border-left-color: var(--accent-orange);">
+                        <div class="pipe-num" style="background:var(--accent-orange);">2</div>
+                        <div class="pipe-service">ms-inventario</div>
+                        <p class="desc" style="font-size:0.8rem;"><strong style="color:#fff;">Validación Síncrona de Stock:</strong> <code style="color:var(--accent-orange);">ms-pedidos</code> intercepta la intención y comprueba de forma preventiva si existen unidades físicas reales disponibles para blindar el negocio contra la sobreventa.</p>
+                    </div>
+                    <div class="pipe-step" style="border-left-color: var(--accent-purple);">
+                        <div class="pipe-num" style="background:var(--accent-purple);">3</div>
+                        <div class="pipe-service">ms-usuarios</div>
+                        <p class="desc" style="font-size:0.8rem;"><strong style="color:#fff;">Auditoría del Comprador:</strong> Se verifica la existencia jurídica del usuario, que la cuenta no esté suspendida y se recuperan los datos estructurados de la dirección de envío.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide slide-10">
+                <div class="slide-header"><div class="slide-icon">🔄</div><h2 class="slide-title">Interoperabilidad: <span>Flujo de Compra (Fase II)</span></h2></div>
+                <p class="desc" style="margin-bottom: 10px;">Cierre transaccional del flujo de compra y consolidación de la persistencia distribuida.</p>
+                <div class="pipeline-container">
+                    <div class="pipe-step" style="border-left-color: var(--accent-neon);">
+                        <div class="pipe-num" style="background:var(--accent-neon);">4</div>
+                        <div class="pipe-service">ms-pedidos</div>
+                        <p class="desc" style="font-size:0.8rem;"><strong style="color:#fff;">Apertura del Pedido:</strong> Validadas las entidades previas, se genera formalmente la orden en su BD privada, inicializada bajo el estado controlado de <span style="color:var(--accent-orange); font-weight:bold;">PENDIENTE_PAGO</span>.</p>
+                    </div>
+                    <div class="pipe-step" style="border-left-color: var(--accent-red);">
+                        <div class="pipe-num" style="background:var(--accent-red);">5</div>
+                        <div class="pipe-service">ms-pagos</div>
+                        <p class="desc" style="font-size:0.8rem;"><strong style="color:#fff;">Procesamiento Financiero:</strong> Se efectúa la pasarela transaccional según el medio escogido. Al validarse de forma segura, el servicio emite una confirmación de estado <span style="color:var(--accent-neon); font-weight:bold;">APROBADO</span>.</p>
+                    </div>
+                    <div class="pipe-step" style="border-left-color: var(--accent-blue);">
+                        <div class="pipe-num">6</div>
+                        <div class="pipe-service">ms-inventario</div>
+                        <p class="desc" style="font-size:0.8rem;"><strong style="color:#fff;">Consolidación y Descuento:</strong> El flujo concluye gatillando una instrucción en cadena que descuenta e impacta de manera definitiva las existencias en las bodegas físicas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide slide-11">
+                <div class="slide-header"><div class="slide-icon">📖</div><h2 class="slide-title">Contratos Vivos: <span>Swagger UI OpenAPI 3.0</span></h2></div>
+                <p class="desc" style="margin-bottom: 12px;">Interfaz viva autogenerada basada con precisión matemática en las rutas estructuradas dentro de nuestro controlador.</p>
+                <div class="sw-container">
+                    <div class="sw-tag">producto-controller <span>v1.0 - OpenAPI Docs</span></div>
+                    <div class="sw-item sw-g"><span class="sw-m">GET</span> <span>/api/v1/productos</span> <span style="color: var(--text-secondary); font-size:0.7rem; margin-left: auto;">Listar catálogo completo</span></div>
+                    <div class="sw-item sw-p"><span class="sw-m">POST</span> <span>/api/v1/productos</span> <span style="color: var(--text-secondary); font-size:0.7rem; margin-left: auto;">Registrar ítem (Valida ProductoRequestDTO)</span></div>
+                    <div class="sw-item sw-g"><span class="sw-m">GET</span> <span>/api/v1/productos/{id}</span> <span style="color: var(--text-secondary); font-size:0.7rem; margin-left: auto;">Recuperar producto por ID</span></div>
+                    <div class="sw-item sw-pu"><span class="sw-m">PUT</span> <span>/api/v1/productos/{id}</span> <span style="color: var(--text-secondary); font-size:0.7rem; margin-left: auto;">Actualización comercial completa</span></div>
+                    <div class="sw-item sw-pa"><span class="sw-m">PATCH</span> <span>/api/v1/productos/{productId}/marca/{marcaId}</span> <span style="color: var(--text-secondary); font-size:0.7rem; margin-left: auto;">Vincular marca de forma aislada</span></div>
+                    <div class="sw-item sw-pa"><span class="sw-m">PATCH</span> <span>/api/v1/productos/{productId}/categoria/{categoriaId}</span> <span style="color: var(--text-secondary); font-size:0.7rem; margin-left: auto;">Vincular categoría al ítem</span></div>
+                    <div class="sw-item sw-p"><span class="sw-m">POST</span> <span>/api/v1/productos/{productId}/imagenes</span> <span style="color: var(--text-secondary); font-size:0.7rem; margin-left: auto;">Asociar binario multimedia (ImagenProductoRequestDTO)</span></div>
+                    <div class="sw-item sw-d"><span class="sw-m">DELETE</span> <span>/api/v1/productos/categorias/{id}</span> <span style="color: var(--text-secondary); font-size:0.7rem; margin-left: auto;">Remover categoría del almacén</span></div>
+                </div>
+            </div>
+
+            <div class="slide slide-12" style="justify-content: center; align-items: center; text-align: center;">
+                <div style="font-size: 2.2rem; margin-bottom: 10px;">🎯</div>
+                <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 15px;">Conclusión de la Evaluación</h2>
+                <p class="desc" style="font-size: 1.1rem; max-width: 800px; margin-bottom: 25px; color: var(--text-primary);">
+                    El ecosistema <span class="text-highlight">ms-ecommerce</span> valida con éxito que la separación de requerimientos complejos en componentes independientes, pero colaborativos, incrementa de manera sustancial la <strong>escalabilidad, mantenibilidad y robustez</strong> global del software corporativo.
+                </p>
+                <div style="border: 1px solid var(--border-color); padding: 8px 20px; border-radius: 20px; font-size: 0.85rem; background: var(--bg-card); font-weight: bold; color: var(--accent-neon);">
+                    Esta distribución sigue estándares de la industria moderna aplicados por Amazon y Mercado Libre • Muchas Gracias
+                </div>
             </div>
 
         </div>
@@ -279,10 +436,14 @@
                 <label for="slide6" class="nav-btn btn-prev-6">⬅ Atrás</label>
                 <label for="slide7" class="nav-btn btn-prev-7">⬅ Atrás</label>
                 <label for="slide8" class="nav-btn btn-prev-8">⬅ Atrás</label>
+                <label for="slide9" class="nav-btn btn-prev-9">⬅ Atrás</label>
+                <label for="slide10" class="nav-btn btn-prev-10">⬅ Atrás</label>
+                <label for="slide11" class="nav-btn btn-prev-11">⬅ Atrás</label>
             </div>
             
             <div class="slide-dots">
-                <label for="slide1" class="dot-label dot-1"></label>
+                <button class="fs-toggle-btn" id="fsBtn">Modo Proyección 📺</button>
+                <label for="slide1" class="dot-label dot-1" style="margin-left: 15px;"></label>
                 <label for="slide2" class="dot-label dot-2"></label>
                 <label for="slide3" class="dot-label dot-3"></label>
                 <label for="slide4" class="dot-label dot-4"></label>
@@ -291,6 +452,9 @@
                 <label for="slide7" class="dot-label dot-7"></label>
                 <label for="slide8" class="dot-label dot-8"></label>
                 <label for="slide9" class="dot-label dot-9"></label>
+                <label for="slide10" class="dot-label dot-10"></label>
+                <label for="slide11" class="dot-label dot-11"></label>
+                <label for="slide12" class="dot-label dot-12"></label>
             </div>
 
             <div class="nav-buttons">
@@ -302,10 +466,37 @@
                 <label for="slide7" class="nav-btn btn-next-7">Siguiente ➡</label>
                 <label for="slide8" class="nav-btn btn-next-8">Siguiente ➡</label>
                 <label for="slide9" class="nav-btn btn-next-9">Siguiente ➡</label>
+                <label for="slide10" class="nav-btn btn-next-10">Siguiente ➡</label>
+                <label for="slide11" class="nav-btn btn-next-11">Siguiente ➡</label>
+                <label for="slide12" class="nav-btn btn-next-12">Siguiente ➡</label>
             </div>
         </div>
 
     </div>
+
+    <script>
+        const container = document.getElementById('presentationContainer');
+        const btn = document.getElementById('fsBtn');
+
+        btn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                container.requestFullscreen().then(() => {
+                    btn.textContent = "Salir ❌";
+                }).catch(err => {
+                    console.log("Error al activar pantalla completa: " + err.message);
+                });
+            } else {
+                document.exitFullscreen();
+                btn.textContent = "Modo Proyección 📺";
+            }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                btn.textContent = "Modo Proyección 📺";
+            }
+        });
+    </script>
 
 </body>
 </html>
